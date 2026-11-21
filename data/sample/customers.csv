@@ -1,0 +1,19 @@
+tenant_id,event_id,customer_id,name,email,segment,region,occurred_at
+north_store,north_store_C_1_v1,C00001,Demo Customer 1,demo1@north_store.example,consumer,West,2026-01-01T12:00:00+00:00
+north_store,north_store_C_4_v1,C00004,Demo Customer 4,demo4@north_store.example,business,South,2026-01-01T12:00:00+00:00
+north_store,north_store_C_0_v2,C00000,Demo Customer 0,demo0@north_store.example,vip,South,2026-01-15T12:00:00+00:00
+north_store,north_store_C_6_v1,C00006,Demo Customer 6,demo6@north_store.example,vip,South,2026-01-01T12:00:00+00:00
+north_store,north_store_C_7_v1,C00007,Demo Customer 7,demo7@north_store.example,consumer,South,2026-01-01T12:00:00+00:00
+north_store,north_store_C_0_v1,C00000,Demo Customer 0,demo0@north_store.example,business,South,2026-01-01T12:00:00+00:00
+south_store,south_store_C_7_v1,C00007,Demo Customer 7,demo7@south_store.example,consumer,North,2026-01-01T12:00:00+00:00
+north_store,north_store_C_3_v1,C00003,Demo Customer 3,demo3@north_store.example,consumer,East,2026-01-01T12:00:00+00:00
+north_store,north_store_C_5_v1,C00005,Demo Customer 5,demo5@north_store.example,vip,East,2026-01-01T12:00:00+00:00
+south_store,south_store_C_4_v1,C00004,Demo Customer 4,demo4@south_store.example,vip,West,2026-01-01T12:00:00+00:00
+south_store,south_store_C_5_v1,C00005,Demo Customer 5,demo5@south_store.example,business,North,2026-01-01T12:00:00+00:00
+south_store,south_store_C_1_v1,C00001,Demo Customer 1,demo1@south_store.example,business,North,2026-01-01T12:00:00+00:00
+south_store,south_store_C_3_v1,C00003,Demo Customer 3,demo3@south_store.example,consumer,East,2026-01-01T12:00:00+00:00
+south_store,south_store_C_2_v1,C00002,Demo Customer 2,demo2@south_store.example,consumer,South,2026-01-01T12:00:00+00:00
+south_store,south_store_C_6_v1,C00006,Demo Customer 6,demo6@south_store.example,vip,South,2026-01-01T12:00:00+00:00
+south_store,south_store_C_0_v2,C00000,Demo Customer 0,demo0@south_store.example,vip,East,2026-01-15T12:00:00+00:00
+north_store,north_store_C_2_v1,C00002,Demo Customer 2,demo2@north_store.example,consumer,West,2026-01-01T12:00:00+00:00
+south_store,south_store_C_0_v1,C00000,Demo Customer 0,demo0@south_store.example,vip,East,2026-01-01T12:00:00+00:00

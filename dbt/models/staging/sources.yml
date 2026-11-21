@@ -1,0 +1,26 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Append-only CDC accepted from validated CSV files. Source of truth for replay.
+    tables:
+      - name: customer_events
+        columns:
+          - name: tenant_id
+            data_tests: [not_null]
+          - name: event_id
+            data_tests: [not_null]
+          - name: customer_id
+            data_tests: [not_null]
+      - name: order_events
+        columns:
+          - name: tenant_id
+            data_tests: [not_null]
+          - name: event_id
+            data_tests: [not_null]
+          - name: order_status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: ['placed', 'shipped', 'cancelled', 'refunded']

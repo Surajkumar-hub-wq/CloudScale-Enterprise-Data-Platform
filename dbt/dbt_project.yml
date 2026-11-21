@@ -1,0 +1,17 @@
+name: cloudscale
+version: "1.0.0"
+config-version: 2
+profile: cloudscale
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  cloudscale:
+    staging:
+      +materialized: view
+      +tags: ["bronze", "silver"]
+    marts:
+      +materialized: table
+      +tags: ["gold"]

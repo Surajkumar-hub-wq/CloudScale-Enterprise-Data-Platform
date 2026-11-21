@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: dim_customers_scd2
+    description: "Historical customer dimension (valid_from inclusive, valid_to exclusive)."
+    columns:
+      - name: customer_version_key
+        data_tests: [not_null, unique]
+      - name: tenant_id
+        data_tests: [not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: valid_to
+        data_tests: [not_null]
+  - name: fct_orders
+    description: "One row per tenant + order, derived from CDC latest by event timestamp."
+    columns:
+      - name: order_key
+        data_tests: [not_null, unique]
+      - name: tenant_id
+        data_tests: [not_null]
+      - name: customer_version_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers_scd2')
+                field: customer_version_key
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'shipped', 'cancelled', 'refunded']
+  - name: mart_daily_revenue
+    description: "Tenant-isolated daily gross bookings, net revenue, refunds and AOV (not profitability)."
+    columns:
+      - name: tenant_id
+        data_tests: [not_null]
+      - name: order_date
+        data_tests: [not_null]
+  - name: mart_customer_360
+    description: "Latest customer attributes and historical net revenue from order facts."
+    columns:
+      - name: tenant_id
+        data_tests: [not_null]
+      - name: customer_id
+        data_tests: [not_null]

@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cloudscale
+      POSTGRES_USER: cloudscale
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudscale_dev_only}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - cloudscale_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudscale -d cloudscale"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  # Airflow is optional. In local development it uses `standalone`, not a production setup.
+  airflow:
+    profiles: ["orchestration"]
+    build:
+      context: .
+      dockerfile: orchestration/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+      DATABASE_URL: postgresql://cloudscale:${POSTGRES_PASSWORD:-cloudscale_dev_only}@postgres:5432/cloudscale
+      DBT_PROFILES_DIR: /opt/cloudscale/dbt
+      CLOUDSCALE_DATA_DIR: /opt/cloudscale/data/incoming
+      DBT_HOST: postgres
+      DBT_USER: cloudscale
+      DBT_PASSWORD: ${POSTGRES_PASSWORD:-cloudscale_dev_only}
+      DBT_DBNAME: cloudscale
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./orchestration/dags:/opt/airflow/dags:ro
+      - ./data/incoming:/opt/cloudscale/data/incoming:ro
+    command: standalone
+
+volumes:
+  cloudscale_pg:
