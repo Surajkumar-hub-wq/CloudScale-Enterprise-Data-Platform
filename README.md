@@ -1,7 +1,7 @@
 # CloudScale
 ### A multi-tenant retail data platform you can actually run, inspect, and challenge
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![Postgres](https://img.shields.io/badge/PostgreSQL-16-blue) ![dbt](https://img.shields.io/badge/dbt-models-orange) ![CI](https://img.shields.io/badge/CI-configured-informational)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![Postgres](https://img.shields.io/badge/PostgreSQL-16-blue) ![dbt](https://img.shields.io/badge/dbt-models-orange) [![CI](https://github.com/Surajkumar-hub-wq/CloudScale-Enterprise-Data-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Surajkumar-hub-wq/CloudScale-Enterprise-Data-Platform/actions/workflows/ci.yml)
 
 **Scenario.** Imagine you are the first data engineer at a retail SaaS company. Two stores share a platform but must never see each other's data. Orders get refunded; customer segments change; source files arrive twice or out of order. Finance needs daily revenue numbers that can be reconciled. A recruiter can inspect these problems and the code that solves them.
 
@@ -127,7 +127,7 @@ Answers, including compromises and limitations, are in [the interview guide](doc
 
 ## Quality status — truth mode
 
-The project includes **17 locally passed unit tests, an opt-in integration test, a CI workflow, and a query benchmark script**. Those are not the same as proof they passed in every environment. Local validation results are documented in [verification notes](docs/verification.md). No claimed production customer, deployment, salary outcome, benchmark speedup or AWS cost saving is fabricated.
+[Successful CI run](https://github.com/Surajkumar-hub-wq/CloudScale-Enterprise-Data-Platform/actions/runs/51022838845): unit tests, generated CSV contract validation, PostgreSQL integration (dbt models/test assertions, idempotency and tenant RLS) and full pipeline replay all passed. Integration and replay use separate disposable databases to avoid synthetic event ID conflicts. This is verified on the CI environment; it is not evidence of production scale or deployed AWS/Airflow infrastructure. The project also includes a query benchmark script. Local validation results are documented in [verification notes](docs/verification.md). No claimed production customer, deployment, salary outcome, benchmark speedup or AWS cost saving is fabricated.
 
 **License:** MIT (see [LICENSE](LICENSE)).
 
