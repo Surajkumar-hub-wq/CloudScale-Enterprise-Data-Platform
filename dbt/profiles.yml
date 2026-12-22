@@ -1,0 +1,14 @@
+# Public configuration template: defaults are for the disposable local Docker demo only.
+# Set DBT_* environment variables for any other database; never commit real credentials.
+cloudscale:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER', 'cloudscale') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'cloudscale_dev_only') }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'cloudscale') }}"
+      schema: analytics
+      threads: 4
