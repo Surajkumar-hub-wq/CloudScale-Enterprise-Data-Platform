@@ -55,6 +55,10 @@ jobs:
         run: pytest -m integration -q -s
       - name: Full pipeline replay test
         run: |
+          # Independent database: the integration test uses a different seed and event IDs.
+          PGPASSWORD="$DBT_PASSWORD" psql -h "$DBT_HOST" -U "$DBT_USER" -d "$DBT_DBNAME" -v ON_ERROR_STOP=1 -c 'CREATE DATABASE cloudscale_replay'
+          export DBT_DBNAME=cloudscale_replay
+          export DATABASE_URL=postgresql://cloudscale:cloudscale_dev_only@localhost:5432/cloudscale_replay
           cloudscale generate
           cloudscale run
           cloudscale run
