@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
+import shutil
 import subprocess
 import sys
 import uuid
@@ -21,8 +23,12 @@ LOG = logging.getLogger("cloudscale")
 
 def _dbt_build():
     root = project_root()
+    executable = Path(sys.executable).with_name("dbt.exe" if os.name == "nt" else "dbt")
+    dbt = str(executable) if executable.is_file() else shutil.which("dbt")
+    if dbt is None:
+        raise RuntimeError("dbt executable not found; install the project dependencies first")
     subprocess.run([
-        str(Path(sys.executable).with_name("dbt.exe")), "build", "--project-dir", str(root / "dbt"),
+        dbt, "build", "--project-dir", str(root / "dbt"),
         "--profiles-dir", str(root / "dbt")
     ], check=True)
 
